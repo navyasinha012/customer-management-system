@@ -1,0 +1,83 @@
+<div class="container">
+    <h2>Customer Detail Management</h2>
+
+    <form (ngSubmit)="saveCustomer()">
+        <div class="form-group">
+            <label for="customerIdentifier">Customer Identifier:</label>
+            <input type="number" id="customerIdentifier" [(ngModel)]="customerForm.customerIdentifier"
+                name="customerIdentifier" required />
+        </div>
+        <div class="form-group">
+            <label for="customerFullName">Full Name:</label>
+            <input type="text" id="customerFullName" [(ngModel)]="customerForm.customerFullName" name="customerFullName"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="customerGender">Gender:</label>
+            <select id="customerGender" [(ngModel)]="customerForm.customerGender" name="customerGender" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="customerType">Customer Type:</label>
+            <input type="text" id="customerType" [(ngModel)]="customerForm.customerType" name="customerType" required />
+        </div>
+        <div class="form-group">
+            <label for="customerDateOfBirth">Date of Birth:</label>
+            <input type="date" id="customerDateOfBirth" [(ngModel)]="customerForm.customerDateOfBirth"
+                name="customerDateOfBirth" required />
+        </div>
+        <div class="form-group">
+            <label for="customerPreferredLanguage">Preferred Language:</label>
+            <input type="text" id="customerPreferredLanguage" [(ngModel)]="customerForm.customerPreferredLanguage"
+                name="customerPreferredLanguage" required />
+        </div>
+        <div class="form-group">
+            <label for="customerStatus">Status:</label>
+            <input type="text" id="customerStatus" [(ngModel)]="customerForm.customerStatus" name="customerStatus"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="customerCountryOfOrigin">Country of Origin:</label>
+            <input type="text" id="customerCountryOfOrigin" [(ngModel)]="customerForm.customerCountryOfOrigin"
+                name="customerCountryOfOrigin" required />
+        </div>
+        <button type="submit">{{ isEditing ? 'Update' : 'Add' }} Customer</button>
+        <button type="button" (click)="resetForm()">Cancel</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Gender</th>
+                <th>Type</th>
+                <th>DOB</th>
+                <th>Language</th>
+                <th>Status</th>
+                <th>Country</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let c of customers">
+                <td>{{ c.customerIdentifier }}</td>
+                <td>{{ c.customerFullName }}</td>
+                <td>{{ c.customerGender }}</td>
+                <td>{{ c.customerType }}</td>
+                <td>{{ c.customerDateOfBirth }}</td>
+                <td>{{ c.customerPreferredLanguage }}</td>
+                <td>{{ c.customerStatus }}</td>
+                <td>{{ c.customerCountryOfOrigin }}</td>
+                <td>
+                    <button class="btn-edit" (click)="editCustomer(c)">Edit</button>
+                    <button class="btn-delete" (click)="deleteCustomer(c.customerIdentifier)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

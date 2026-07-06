@@ -1,0 +1,64 @@
+<div class="container">
+    <h2>Customer Proof of ID Management</h2>
+
+    <form (ngSubmit)="saveProof()">
+        <div class="form-group">
+            <label for="cpCustomerId">Customer Identifier:</label>
+            <input type="number" id="cpCustomerId" [(ngModel)]="proofForm.customerIdentifier" name="customerIdentifier"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="cpProofType">Proof of ID Type:</label>
+            <input type="text" id="cpProofType" [(ngModel)]="proofForm.customerProofOfIdType"
+                name="customerProofOfIdType" required />
+        </div>
+        <div class="form-group">
+            <label for="cpEffectiveDate">Effective Date:</label>
+            <input type="date" id="cpEffectiveDate" [(ngModel)]="proofForm.effectiveDate" name="effectiveDate"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="cpProofValue">Proof of ID Value:</label>
+            <input type="text" id="cpProofValue" [(ngModel)]="proofForm.customerProofOfIdValue"
+                name="customerProofOfIdValue" required />
+        </div>
+        <div class="form-group">
+            <label for="cpStartDate">Start Date:</label>
+            <input type="date" id="cpStartDate" [(ngModel)]="proofForm.startDate" name="startDate" required />
+        </div>
+        <div class="form-group">
+            <label for="cpEndDate">End Date:</label>
+            <input type="date" id="cpEndDate" [(ngModel)]="proofForm.endDate" name="endDate" />
+        </div>
+        <button type="submit">{{ isEditing ? 'Update' : 'Add' }} Proof</button>
+        <button type="button" (click)="resetForm()">Cancel</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Customer ID</th>
+                <th>Proof Type</th>
+                <th>Effective Date</th>
+                <th>Proof Value</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of proofs">
+                <td>{{ p.id?.customerIdentifier }}</td>
+                <td>{{ p.id?.customerProofOfIdType }}</td>
+                <td>{{ p.id?.effectiveDate }}</td>
+                <td>{{ p.customerProofOfIdValue }}</td>
+                <td>{{ p.startDate }}</td>
+                <td>{{ p.endDate }}</td>
+                <td>
+                    <button class="btn-edit" (click)="editProof(p)">Edit</button>
+                    <button class="btn-delete" (click)="deleteProof(p)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

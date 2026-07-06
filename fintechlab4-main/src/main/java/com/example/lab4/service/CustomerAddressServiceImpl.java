@@ -1,0 +1,83 @@
+package com.example.lab4.service;
+
+import com.example.lab4.entity.CustomerAddress;
+import com.example.lab4.entity.CustomerAddress.CustomerAddressId;
+import com.example.lab4.entity.CustomerDetail;
+import com.example.lab4.repository.CustomerAddressRepository;
+import com.example.lab4.repository.CustomerDetailRepository;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Service
+public class CustomerAddressServiceImpl implements CustomerAddressService {
+
+    private final CustomerAddressRepository repository;
+    private final CustomerDetailRepository customerDetailRepository;
+
+    public CustomerAddressServiceImpl(CustomerAddressRepository repository,
+                                      CustomerDetailRepository customerDetailRepository) {
+        this.repository = repository;
+        this.customerDetailRepository = customerDetailRepository;
+    }
+
+    @Override
+    public CustomerAddress create(CustomerAddress customerAddress) {
+
+        Long customerId = customerAddress.getId().getCustomerIdentifier();
+
+        CustomerDetail customer = customerDetailRepository.findById(customerId)
+                .orElseThrow(() -> new RuntimeException("Customer not found"));
+
+        // VERY IMPORTANT for @MapsId
+        customerAddress.setCustomer(customer);
+
+        return repository.save(customerAddress);
+    }
+
+    @Override
+    public CustomerAddress getById(Long customerId,
+                                   String addressType,
+                                   LocalDate effectiveDate) {
+
+        CustomerAddressId id =
+                new CustomerAddressId(customerId, addressType, effectiveDate);
+
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("CustomerAddress not found"));
+    }
+
+    @Override
+    public List<CustomerAddress> getAll() {
+        return repository.findAll();
+    }
+
+    @Override
+    public CustomerAddress update(Long customerId,
+                                  String addressType,
+                                  LocalDate effectiveDate,
+                                  CustomerAddress updated) {
+
+        CustomerAddressId id =
+                new CustomerAddressId(customerId, addressType, effectiveDate);
+
+        CustomerAddress existing = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("CustomerAddress not found"));
+
+        existing.setCustomerAddressValue(updated.getCustomerAddressValue());
+
+        return repository.save(existing);
+    }
+
+    @Override
+    public void delete(Long customerId,
+                       String addressType,
+                       LocalDate effectiveDate) {
+
+        CustomerAddressId id =
+                new CustomerAddressId(customerId, addressType, effectiveDate);
+
+        repository.deleteById(id);
+    }
+}

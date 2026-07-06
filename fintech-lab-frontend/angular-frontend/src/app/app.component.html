@@ -1,0 +1,17 @@
+<div class="container">
+    <h1>{{ title }}</h1>
+
+    <ul class="nav-tabs">
+        <li *ngFor="let tab of tabs" [class.active]="activeTab === tab.key" (click)="setActiveTab(tab.key)">
+            {{ tab.label }}
+        </li>
+    </ul>
+
+    <div *ngIf="activeTab === 'detail'"><app-customer-detail></app-customer-detail></div>
+    <div *ngIf="activeTab === 'name'"><app-customer-name></app-customer-name></div>
+    <div *ngIf="activeTab === 'address'"><app-customer-address></app-customer-address></div>
+    <div *ngIf="activeTab === 'contact'"><app-customer-contact></app-customer-contact></div>
+    <div *ngIf="activeTab === 'identification'"><app-customer-identification></app-customer-identification></div>
+    <div *ngIf="activeTab === 'classification'"><app-customer-classification></app-customer-classification></div>
+    <div *ngIf="activeTab === 'proof'"><app-customer-proof></app-customer-proof></div>
+</div>

@@ -1,0 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff; /* plain white */
+  color: #000;
+}
+
+/* Headings */
+h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  margin: 20px auto;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-weight: normal;
+  margin-bottom: 4px;
+}
+
+input, select {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #999;
+  border-radius: 2px;
+}
+
+/* Buttons */
+button {
+  padding: 5px 12px;
+  border: 1px solid #999;
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e0e0e0;
+}
+
+.btn-edit {
+  background-color: #ddd;
+}
+
+.btn-delete {
+  background-color: #ddd;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #999;
+  padding: 6px;
+  text-align: left;
+}
+
+th {
+  background-color: #eaeaea;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}

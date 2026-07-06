@@ -1,0 +1,64 @@
+<div class="container">
+    <h2>Customer Contact Management</h2>
+
+    <form (ngSubmit)="saveContact()">
+        <div class="form-group">
+            <label for="ccCustomerId">Customer Identifier:</label>
+            <input type="number" id="ccCustomerId" [(ngModel)]="contactForm.customerIdentifier"
+                name="customerIdentifier" required />
+        </div>
+        <div class="form-group">
+            <label for="ccContactType">Contact Type:</label>
+            <input type="text" id="ccContactType" [(ngModel)]="contactForm.customerContactType"
+                name="customerContactType" required />
+        </div>
+        <div class="form-group">
+            <label for="ccEffectiveDate">Effective Date:</label>
+            <input type="date" id="ccEffectiveDate" [(ngModel)]="contactForm.effectiveDate" name="effectiveDate"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="ccContactValue">Contact Value:</label>
+            <input type="text" id="ccContactValue" [(ngModel)]="contactForm.customerContactValue"
+                name="customerContactValue" required />
+        </div>
+        <div class="form-group">
+            <label for="ccStartDate">Start Date:</label>
+            <input type="date" id="ccStartDate" [(ngModel)]="contactForm.startDate" name="startDate" required />
+        </div>
+        <div class="form-group">
+            <label for="ccEndDate">End Date:</label>
+            <input type="date" id="ccEndDate" [(ngModel)]="contactForm.endDate" name="endDate" />
+        </div>
+        <button type="submit">{{ isEditing ? 'Update' : 'Add' }} Contact</button>
+        <button type="button" (click)="resetForm()">Cancel</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Customer ID</th>
+                <th>Contact Type</th>
+                <th>Effective Date</th>
+                <th>Contact Value</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let c of contacts">
+                <td>{{ c.id?.customerIdentifier }}</td>
+                <td>{{ c.id?.customerContactType }}</td>
+                <td>{{ c.id?.effectiveDate }}</td>
+                <td>{{ c.customerContactValue }}</td>
+                <td>{{ c.startDate }}</td>
+                <td>{{ c.endDate }}</td>
+                <td>
+                    <button class="btn-edit" (click)="editContact(c)">Edit</button>
+                    <button class="btn-delete" (click)="deleteContact(c)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

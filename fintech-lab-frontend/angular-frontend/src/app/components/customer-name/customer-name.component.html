@@ -1,0 +1,52 @@
+<div class="container">
+    <h2>Customer Name Management</h2>
+
+    <form (ngSubmit)="saveName()">
+        <div class="form-group">
+            <label for="cnCustomerId">Customer Identifier:</label>
+            <input type="number" id="cnCustomerId" [(ngModel)]="nameForm.customerIdentifier" name="customerIdentifier"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="cnNameType">Name Type:</label>
+            <input type="text" id="cnNameType" [(ngModel)]="nameForm.customerNameType" name="customerNameType"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="cnEffectiveDate">Effective Date:</label>
+            <input type="date" id="cnEffectiveDate" [(ngModel)]="nameForm.effectiveDate" name="effectiveDate"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="cnNameValue">Name Value:</label>
+            <input type="text" id="cnNameValue" [(ngModel)]="nameForm.customerNameValue" name="customerNameValue"
+                required />
+        </div>
+        <button type="submit">{{ isEditing ? 'Update' : 'Add' }} Name</button>
+        <button type="button" (click)="resetForm()">Cancel</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Customer ID</th>
+                <th>Name Type</th>
+                <th>Effective Date</th>
+                <th>Name Value</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let n of names">
+                <td>{{ n.id?.customerIdentifier }}</td>
+                <td>{{ n.id?.customerNameType }}</td>
+                <td>{{ n.id?.effectiveDate }}</td>
+                <td>{{ n.customerNameValue }}</td>
+                <td>
+                    <button class="btn-edit" (click)="editName(n)">Edit</button>
+                    <button class="btn-delete" (click)="deleteName(n)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

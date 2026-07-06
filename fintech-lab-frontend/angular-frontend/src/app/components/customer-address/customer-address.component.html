@@ -1,0 +1,52 @@
+<div class="container">
+    <h2>Customer Address Management</h2>
+
+    <form (ngSubmit)="saveAddress()">
+        <div class="form-group">
+            <label for="caCustomerId">Customer Identifier:</label>
+            <input type="number" id="caCustomerId" [(ngModel)]="addressForm.customerIdentifier"
+                name="customerIdentifier" required />
+        </div>
+        <div class="form-group">
+            <label for="caAddressType">Address Type:</label>
+            <input type="text" id="caAddressType" [(ngModel)]="addressForm.customerAddressType"
+                name="customerAddressType" required />
+        </div>
+        <div class="form-group">
+            <label for="caEffectiveDate">Effective Date:</label>
+            <input type="date" id="caEffectiveDate" [(ngModel)]="addressForm.effectiveDate" name="effectiveDate"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="caAddressValue">Address Value:</label>
+            <input type="text" id="caAddressValue" [(ngModel)]="addressForm.customerAddressValue"
+                name="customerAddressValue" required />
+        </div>
+        <button type="submit">{{ isEditing ? 'Update' : 'Add' }} Address</button>
+        <button type="button" (click)="resetForm()">Cancel</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Customer ID</th>
+                <th>Address Type</th>
+                <th>Effective Date</th>
+                <th>Address Value</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let a of addresses">
+                <td>{{ a.id?.customerIdentifier }}</td>
+                <td>{{ a.id?.customerAddressType }}</td>
+                <td>{{ a.id?.effectiveDate }}</td>
+                <td>{{ a.customerAddressValue }}</td>
+                <td>
+                    <button class="btn-edit" (click)="editAddress(a)">Edit</button>
+                    <button class="btn-delete" (click)="deleteAddress(a)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Customer Detail Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            padding: 8px 16px;
+            background: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .nav a:hover {
+            background: #2980b9;
+        }
+
+        .nav a.active {
+            background: #2c3e50;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        input,
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        button {
+            padding: 8px 16px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-add {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-cancel {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: white;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        table tr:hover {
+            background-color: #ddd;
+        }
+
+        .btn-edit {
+            background-color: #f39c12;
+            color: white;
+            padding: 4px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            color: white;
+            padding: 4px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Fintech Lab - Customer Management (Thymeleaf)</h1>
+        <div class="nav">
+            <a href="/customers" class="active">Customer Detail</a>
+            <a href="/classifications">Classification</a>
+        </div>
+
+        <h2>Customer Detail</h2>
+
+        <!-- Add / Edit Form -->
+        <form th:if="${isEditing}" th:action="@{/customers/update/{id}(id=${customer.customerIdentifier})}"
+            method="post" th:object="${customer}">
+            <div class="form-group">
+                <label>Customer Identifier:</label>
+                <input type="number" th:field="*{customerIdentifier}" readonly="readonly" />
+            </div>
+            <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text" th:field="*{customerFullName}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Gender:</label>
+                <select th:field="*{customerGender}" required="required">
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Customer Type:</label>
+                <input type="text" th:field="*{customerType}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Date of Birth:</label>
+                <input type="date" th:field="*{customerDateOfBirth}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Preferred Language:</label>
+                <input type="text" th:field="*{customerPreferredLanguage}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Status:</label>
+                <input type="text" th:field="*{customerStatus}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Country of Origin:</label>
+                <input type="text" th:field="*{customerCountryOfOrigin}" required="required" />
+            </div>
+            <button type="submit" class="btn-add">Update Customer</button>
+            <a href="/customers"><button type="button" class="btn-cancel">Cancel</button></a>
+        </form>
+
+        <form th:unless="${isEditing}" th:action="@{/customers/add}" method="post" th:object="${customer}">
+            <div class="form-group">
+                <label>Customer Identifier:</label>
+                <input type="number" th:field="*{customerIdentifier}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text" th:field="*{customerFullName}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Gender:</label>
+                <select th:field="*{customerGender}" required="required">
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Customer Type:</label>
+                <input type="text" th:field="*{customerType}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Date of Birth:</label>
+                <input type="date" th:field="*{customerDateOfBirth}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Preferred Language:</label>
+                <input type="text" th:field="*{customerPreferredLanguage}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Status:</label>
+                <input type="text" th:field="*{customerStatus}" required="required" />
+            </div>
+            <div class="form-group">
+                <label>Country of Origin:</label>
+                <input type="text" th:field="*{customerCountryOfOrigin}" required="required" />
+            </div>
+            <button type="submit" class="btn-add">Add Customer</button>
+        </form>
+
+        <!-- Customer List Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Gender</th>
+                    <th>Type</th>
+                    <th>DOB</th>
+                    <th>Language</th>
+                    <th>Status</th>
+                    <th>Country</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${customers}">
+                    <td th:text="${c.customerIdentifier}"></td>
+                    <td th:text="${c.customerFullName}"></td>
+                    <td th:text="${c.customerGender}"></td>
+                    <td th:text="${c.customerType}"></td>
+                    <td th:text="${c.customerDateOfBirth}"></td>
+                    <td th:text="${c.customerPreferredLanguage}"></td>
+                    <td th:text="${c.customerStatus}"></td>
+                    <td th:text="${c.customerCountryOfOrigin}"></td>
+                    <td>
+                        <a th:href="@{/customers/edit/{id}(id=${c.customerIdentifier})}" class="btn-edit">Edit</a>
+                        <a th:href="@{/customers/delete/{id}(id=${c.customerIdentifier})}" class="btn-delete"
+                            onclick="return confirm('Are you sure you want to delete this customer?')">Delete</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(customers)}">
+                    <td colspan="9" style="text-align:center;">No customers found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

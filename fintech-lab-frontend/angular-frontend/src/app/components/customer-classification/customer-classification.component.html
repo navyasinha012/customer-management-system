@@ -1,0 +1,53 @@
+<div class="container">
+    <h2>Customer Classification Management</h2>
+
+    <form (ngSubmit)="saveClassification()">
+        <div class="form-group">
+            <label for="clId">Classification ID:</label>
+            <input type="number" id="clId" [(ngModel)]="classificationForm.customerClassificationId"
+                name="customerClassificationId" required />
+        </div>
+        <div class="form-group">
+            <label for="clType">Classification Type:</label>
+            <input type="text" id="clType" [(ngModel)]="classificationForm.customerClassificationType"
+                name="customerClassificationType" required />
+        </div>
+        <div class="form-group">
+            <label for="clValue">Classification Value:</label>
+            <input type="text" id="clValue" [(ngModel)]="classificationForm.customerClassificationValue"
+                name="customerClassificationValue" required />
+        </div>
+        <div class="form-group">
+            <label for="clEffectiveDate">Effective Date:</label>
+            <input type="date" id="clEffectiveDate" [(ngModel)]="classificationForm.effectiveDate" name="effectiveDate"
+                required />
+        </div>
+        <button type="submit">{{ isEditing ? 'Update' : 'Add' }} Classification</button>
+        <button type="button" (click)="resetForm()">Cancel</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Value</th>
+                <th>Effective Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let cl of classifications">
+                <td>{{ cl.customerClassificationId }}</td>
+                <td>{{ cl.customerClassificationType }}</td>
+                <td>{{ cl.customerClassificationValue }}</td>
+                <td>{{ cl.effectiveDate }}</td>
+                <td>
+                    <button class="btn-edit" (click)="editClassification(cl)">Edit</button>
+                    <button class="btn-delete"
+                        (click)="deleteClassification(cl.customerClassificationId)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

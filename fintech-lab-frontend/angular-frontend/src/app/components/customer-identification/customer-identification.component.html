@@ -1,0 +1,52 @@
+<div class="container">
+    <h2>Customer Identification Management</h2>
+
+    <form (ngSubmit)="saveIdentification()">
+        <div class="form-group">
+            <label for="ciCustomerId">Customer Identifier:</label>
+            <input type="number" id="ciCustomerId" [(ngModel)]="identificationForm.customerIdentifier"
+                name="customerIdentifier" required />
+        </div>
+        <div class="form-group">
+            <label for="ciIdType">Identification Type:</label>
+            <input type="text" id="ciIdType" [(ngModel)]="identificationForm.customerIdentificationType"
+                name="customerIdentificationType" required />
+        </div>
+        <div class="form-group">
+            <label for="ciEffectiveDate">Effective Date:</label>
+            <input type="date" id="ciEffectiveDate" [(ngModel)]="identificationForm.effectiveDate" name="effectiveDate"
+                required />
+        </div>
+        <div class="form-group">
+            <label for="ciIdValue">Identification Value:</label>
+            <input type="text" id="ciIdValue" [(ngModel)]="identificationForm.customerIdentificationValue"
+                name="customerIdentificationValue" required />
+        </div>
+        <button type="submit">{{ isEditing ? 'Update' : 'Add' }} Identification</button>
+        <button type="button" (click)="resetForm()">Cancel</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Customer ID</th>
+                <th>Identification Type</th>
+                <th>Effective Date</th>
+                <th>Identification Value</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let i of identifications">
+                <td>{{ i.id?.customerIdentifier }}</td>
+                <td>{{ i.id?.customerIdentificationType }}</td>
+                <td>{{ i.id?.effectiveDate }}</td>
+                <td>{{ i.customerIdentificationValue }}</td>
+                <td>
+                    <button class="btn-edit" (click)="editIdentification(i)">Edit</button>
+                    <button class="btn-delete" (click)="deleteIdentification(i)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
